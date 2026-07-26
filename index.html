@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark">
+
+<!-- Marks the document as scripted before first paint. Scroll animations hide
+     their elements only under `.js`, so with JavaScript off the page is simply
+     static and fully readable instead of blank. -->
+<script>document.documentElement.classList.add('js');</script>
+
+<title>Cap Yard — No Cap</title>
+<meta name="description" content="Cap Yard is one person making games alone, as a hobby. Two in development: CapTure The Gold and Sail &amp; Loot. Both free, both fully offline, no ads.">
+<meta name="author" content="Cap Yard">
+<meta name="keywords" content="Cap Yard, indie games, solo developer, CapTure The Gold, Sail and Loot, Godot, offline Android games, free no ads">
+<link rel="canonical" href="https://c4pyard.github.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cap Yard">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cap Yard — No Cap">
+<meta property="og:description" content="One person making games alone, as a hobby. Two in development. Free, offline, no ads.">
+<meta property="og:url" content="https://c4pyard.github.io/">
+<meta property="og:image" content="https://c4pyard.github.io/assets/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cap Yard — No Cap">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cap Yard — No Cap">
+<meta name="twitter:description" content="One person making games alone, as a hobby. Two in development. Free, offline, no ads.">
+<meta name="twitter:image" content="https://c4pyard.github.io/assets/images/og-image.png">
+
+<!-- Icons -->
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Fonts: preconnect first, then load without blocking first paint -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@200;300;400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@200;300;400;500&display=swap"></noscript>
+
+<link rel="stylesheet" href="assets/css/main.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://c4pyard.github.io/#capyard",
+      "name": "Cap Yard",
+      "url": "https://c4pyard.github.io/",
+      "logo": "https://c4pyard.github.io/assets/icons/icon-512.png",
+      "image": "https://c4pyard.github.io/assets/images/og-image.png",
+      "slogan": "No Cap",
+      "description": "The name one person makes games under. Free, offline, no ads.",
+      "email": "c4pyard@gmail.com",
+      "sameAs": [
+        "https://github.com/c4pyard",
+        "https://www.youtube.com/@C4pYard"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://c4pyard.github.io/#website",
+      "url": "https://c4pyard.github.io/",
+      "name": "Cap Yard",
+      "publisher": { "@id": "https://c4pyard.github.io/#capyard" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "VideoGame",
+      "name": "CapTure The Gold",
+      "url": "https://c4pyard.github.io/#games",
+      "image": "https://c4pyard.github.io/assets/images/game-capture-the-gold.webp",
+      "description": "An endless descent down the ropes of an abandoned gold mine. Switch lanes, read the traps, spend your charge on a dive and go deeper than the run before.",
+      "genre": ["Endless Runner", "Arcade", "Action"],
+      "gamePlatform": "Android",
+      "applicationCategory": "Game",
+      "operatingSystem": "Android",
+      "playMode": "SinglePlayer",
+      "author": { "@id": "https://c4pyard.github.io/#capyard" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "VideoGame",
+      "name": "Sail & Loot",
+      "url": "https://c4pyard.github.io/#games",
+      "image": "https://c4pyard.github.io/assets/images/game-sail-and-loot.webp",
+      "description": "A pirate game across seven regions: sail, board, duel and haul the treasure home. It only counts once it is at port.",
+      "genre": ["Action Adventure", "Pirate", "Open World"],
+      "gamePlatform": "Android",
+      "applicationCategory": "Game",
+      "operatingSystem": "Android",
+      "playMode": "SinglePlayer",
+      "author": { "@id": "https://c4pyard.github.io/#capyard" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ================================================================ HEADER -->
+<header class="header">
+  <div class="shell header__inner">
+    <a class="brand" href="#top" aria-label="Cap Yard — home">
+      <img class="brand__logo" src="assets/icons/logo-lockup.svg" alt="" width="2130" height="1197">
+    </a>
+
+    <nav class="nav" data-spy aria-label="Primary">
+      <a class="nav__link" href="#about">About</a>
+      <a class="nav__link" href="#games">Games</a>
+      <a class="nav__link" href="#developer">Developer</a>
+      <a class="nav__link" href="#contact">Contact</a>
+    </nav>
+
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile overlay menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <ul class="menu__list">
+      <li><a class="menu__link" href="#about"><span class="index">01</span> About</a></li>
+      <li><a class="menu__link" href="#games"><span class="index">02</span> Games</a></li>
+      <li><a class="menu__link" href="#developer"><span class="index">03</span> Developer</a></li>
+      <li><a class="menu__link" href="#contact"><span class="index">04</span> Contact</a></li>
+    </ul>
+  </nav>
+  <div class="menu__foot">
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ================================================================== HERO -->
+<section class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="shell hero__inner">
+    <h1 class="hero__title"><span class="word"><img class="hero__logo" src="assets/icons/logo-lockup.svg" alt="Cap Yard" width="2130" height="1197" fetchpriority="high"></span></h1>
+
+    <p class="hero__slogan"><span class="word">No Cap.</span></p>
+
+    <div class="hero__meta">
+      <a class="btn" href="#games" data-magnetic="0.18">
+        <span>See the games</span>
+        <svg class="btn__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a class="btn btn--ghost" href="#about" data-magnetic="0.18"><span>Who is behind this</span></a>
+    </div>
+  </div>
+
+  <div class="shell hero__foot">
+    <a class="scroll-cue" href="#about">
+      <span class="scroll-cue__line" aria-hidden="true"></span>
+      <span>Scroll</span>
+    </a>
+    <p class="hero__status"><span class="dot" aria-hidden="true"></span> Two games in development</p>
+  </div>
+</section>
+
+<!-- ================================================================ TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <div class="ticker__group">
+      <span>Free</span><span>◆</span>
+      <span>No Ads</span><span>◆</span>
+      <span>Fully Offline</span><span>◆</span>
+      <span>No Accounts</span><span>◆</span>
+      <span>Made By One Person</span><span>◆</span>
+      <span>No Cap</span><span>◆</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================= ABOUT -->
+<section class="section section--flush" id="about" aria-labelledby="about-title">
+  <div class="shell">
+
+    <div class="section-head">
+      <div class="section-head__meta reveal reveal--left">
+        <span class="index">01</span>
+        <span class="eyebrow">About</span>
+      </div>
+      <h2 class="display-l reveal" id="about-title">
+        Not a studio.<br>One person.
+      </h2>
+    </div>
+
+    <div class="about__grid">
+      <div class="stack-l">
+        <p class="lede reveal">
+          Cap Yard is the name I put on the games I make. There is no team behind it,
+          no office and no publisher — just one person building things in his own time,
+          in whatever direction his own taste takes them.
+        </p>
+        <p class="body-text reveal">
+          It is a hobby, and I would rather say that plainly than dress it up. Two games
+          are in development right now. Both are free, both run with the connection
+          switched off, and neither one contains a single advert or in-app purchase.
+          That is not a marketing position — it is just how I want the things I make to
+          work.
+        </p>
+        <p class="body-text reveal">
+          If these games find people, I will put more into this. If they do not, I will
+          make the next one anyway.
+        </p>
+      </div>
+
+      <div class="pillars reveal reveal--right">
+        <article class="pillar">
+          <div class="pillar__label">
+            <span class="index">01</span>
+            <h3>Free</h3>
+          </div>
+          <p>
+            No price, no ads, no in-app purchases, no subscription. Nothing in the game
+            is behind a payment.
+          </p>
+        </article>
+        <article class="pillar">
+          <div class="pillar__label">
+            <span class="index">02</span>
+            <h3>Offline</h3>
+          </div>
+          <p>
+            Everything runs on your device. No account, no sign-in, no connection
+            required — and nothing sent anywhere.
+          </p>
+        </article>
+        <article class="pillar">
+          <div class="pillar__label">
+            <span class="index">03</span>
+            <h3>Solo</h3>
+          </div>
+          <p>
+            Design, code, balance, art direction and sound — all of it done by one
+            person, on the Godot engine.
+          </p>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================= GAMES -->
+<section class="section section--raised" id="games" aria-labelledby="games-title">
+  <div class="shell">
+
+    <div class="section-head">
+      <div class="section-head__meta reveal reveal--left">
+        <span class="index">02</span>
+        <span class="eyebrow">Games</span>
+      </div>
+      <h2 class="display-l reveal" id="games-title">
+        Two, so far.<br>Both unfinished.
+      </h2>
+    </div>
+
+    <div class="games">
+
+      <!-- Card art is cropped to 2:1. Status: .tag--dev / .tag--live / .tag -->
+      <article class="card reveal">
+        <div class="card__art">
+          <img src="assets/images/game-capture-the-gold.webp"
+               alt="CapTure The Gold key art: heroes fighting in a lantern-lit gold mine beneath a hanging wooden sign"
+               width="1200" height="586" loading="lazy" decoding="async">
+        </div>
+        <div class="card__body">
+          <div class="card__top">
+            <h3 class="card__title">CapTure The Gold</h3>
+            <span class="tag tag--dev">In development</span>
+          </div>
+          <p class="card__text">
+            An endless descent down the ropes of an abandoned gold mine. Switch lanes,
+            read the traps, spend your charge on a dive — and go deeper than the run
+            before.
+          </p>
+          <ul class="card__specs">
+            <li><b>Android</b></li>
+            <li><b>Free</b> No ads</li>
+            <li><b>Offline</b></li>
+            <li><b>Godot 4</b></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__art">
+          <img src="assets/images/game-sail-and-loot.webp"
+               alt="Sail &amp; Loot key art: a pirate ship with a skull sail beside a treasure-strewn island"
+               width="1200" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="card__body">
+          <div class="card__top">
+            <h3 class="card__title">Sail &amp; Loot</h3>
+            <span class="tag tag--dev">In development</span>
+          </div>
+          <p class="card__text">
+            Sail, board, duel and haul the treasure home across seven regions. The gold
+            in your hold is not yours yet — it only counts once you land it at port.
+          </p>
+          <ul class="card__specs">
+            <li><b>Android</b></li>
+            <li><b>Free</b> No ads</li>
+            <li><b>Offline</b></li>
+            <li><b>Godot 4</b></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="games__note reveal">
+      Neither game is on Google Play yet. When one is ready it will be published under
+      the developer name <span class="gold">Cap Yard</span>, and the link will appear here first.
+    </p>
+
+  </div>
+</section>
+
+<!-- ============================================================= DEVELOPER -->
+<section class="section" id="developer" aria-labelledby="developer-title">
+  <div class="shell">
+
+    <div class="section-head">
+      <div class="section-head__meta reveal reveal--left">
+        <span class="index">03</span>
+        <span class="eyebrow">Developer</span>
+      </div>
+      <h2 class="display-l reveal" id="developer-title">
+        Why there is<br>no roadmap.
+      </h2>
+    </div>
+
+    <div class="about__grid">
+      <div class="stack-l">
+        <p class="lede reveal">
+          I do not have a set of principles pinned above a desk. I make games alone, as a
+          hobby, and I build whatever I feel like building at the time.
+        </p>
+        <p class="body-text reveal">
+          What that means in practice is that I cannot promise you a release date, a
+          content schedule or a third game. What I can promise is that nothing gets
+          shipped half-finished to hit a date, because there is no date to hit — and that
+          you will never open one of my games and find an advert waiting for you.
+        </p>
+        <p class="body-text reveal">
+          Both games are built in Godot 4 and run entirely on your device. There is no
+          server, so there is nothing to shut down later.
+        </p>
+      </div>
+
+      <figure class="quote reveal reveal--right">
+        <blockquote>
+          “The treasure isn't yours. It's yours once you land it at port.”
+        </blockquote>
+        <figcaption>Sail &amp; Loot</figcaption>
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+<!-- =============================================================== CONTACT -->
+<section class="section section--raised" id="contact" aria-labelledby="contact-title">
+  <div class="shell">
+
+    <div class="section-head">
+      <div class="section-head__meta reveal reveal--left">
+        <span class="index">04</span>
+        <span class="eyebrow">Contact</span>
+      </div>
+      <h2 class="display-l reveal" id="contact-title">
+        Say something.
+      </h2>
+    </div>
+
+    <div class="channels">
+
+      <a class="channel reveal" href="mailto:c4pyard@gmail.com">
+        <span class="channel__label">Email</span>
+        <span class="channel__value">c4pyard@gmail.com</span>
+        <svg class="channel__icon" width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M1 11L11 1M11 1H4M11 1v7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <a class="channel reveal" href="https://www.youtube.com/@C4pYard" target="_blank" rel="noopener">
+        <span class="channel__label">YouTube</span>
+        <span class="channel__value">@C4pYard</span>
+        <svg class="channel__icon" width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M1 11L11 1M11 1H4M11 1v7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <a class="channel reveal" href="https://github.com/c4pyard" target="_blank" rel="noopener">
+        <span class="channel__label">GitHub</span>
+        <span class="channel__value">github.com/c4pyard</span>
+        <svg class="channel__icon" width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M1 11L11 1M11 1H4M11 1v7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <div class="channel is-disabled reveal">
+        <span class="channel__label">Google Play</span>
+        <span class="channel__value channel__value--sm">Nothing published yet</span>
+        <span class="index">Soon</span>
+      </div>
+
+    </div>
+
+    <p class="contact__note reveal">
+      Everything lands in one inbox and I read all of it, though it may take me a few
+      days. For a longer message there is a <a class="link" href="contact.html">contact page</a>.
+    </p>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ================================================================ FOOTER -->
+<footer class="footer">
+  <div class="shell">
+
+    <div class="footer__grid">
+      <div>
+        <a class="footer__mark" href="#top" aria-label="Cap Yard — back to top">
+          <img class="brand__logo" src="assets/icons/logo-lockup.svg" alt="" width="2130" height="1197" loading="lazy">
+        </a>
+        <p class="footer__tagline">No Cap.</p>
+      </div>
+
+      <div class="footer__col">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#games">Games</a></li>
+          <li><a href="index.html#developer">Developer</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a href="https://www.youtube.com/@C4pYard" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://github.com/c4pyard" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="mailto:c4pyard@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bar">
+      <p>© <span data-year>2026</span> Cap Yard. All rights reserved.</p>
+      <nav aria-label="Legal">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="to-top" href="#top">
+        Back to top
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M6 11V1M1 6l5-5 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
